@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001211-76BE-TwoCopyUniversalBellConcentration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Alice and Bob share two identical copies of a normalized pure two-qubit state $|\\psi\\rangle$. The input ranges over all such states, including product states, and its Schmidt basis is unknown. The parties choose one fixed protocol using local operations and classical communication (LOCC). Let $\\mathcal E_{\\mathrm{s}}$ and $\\mathcal E_{\\mathrm{f}}$ be its completely positive, trace-nonincreasing success and failure maps, whose sum is trace preserving. On success the output is the fixed Bell state $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$.\n\nWrite $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ and $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$. Universality requires the following equality for every normalized $|\\psi\\rangle$.\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$\n\nWhat is the maximal success probability at each input under this universality constraint? Show that every such protocol has $p_{\\mathcal E}(\\psi)=0$ for every input, so the always-fail protocol attains the pointwise optimum simultaneously.",
+          "title": "Optimal universal Bell concentration from two copies in an unknown Schmidt basis",
+          "value": "Determines the exact pointwise optimum for universal conclusive Bell concentration from two copies of a completely unknown pure two-qubit state."
+        },
+        "zh": {
+          "statement": "爱丽丝与鲍勃共享同一归一化双量子比特纯态 $|\\psi\\rangle$ 的两份拷贝。输入遍历所有这类纯态，包括乘积态，双方事先不知道其施密特基。双方预先选定同一个局域操作与经典通信（LOCC）协议。记其成功和失败分支为完全正且迹不增的映射 $\\mathcal E_{\\mathrm{s}}$ 和 $\\mathcal E_{\\mathrm{f}}$，两者之和保持迹。成功时输出固定贝尔态 $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$。\n\n记 $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ 和 $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$。通用性要求下式对每个归一化的 $|\\psi\\rangle$ 成立。\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$\n\n在此通用性约束下，每个输入的最大成功概率是多少？证明每个这样的协议对每个输入都满足 $p_{\\mathcal E}(\\psi)=0$，因而始终报告失败的同一个协议同时达到所有输入上的逐点最优值。",
+          "title": "未知施密特基时两拷贝通用贝尔态浓缩的最优成功率",
+          "value": "确定从完全未知的双量子比特纯态的两份拷贝通用确证式浓缩固定贝尔态的逐点最优成功率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandre C. Orthey, Jr.",
+          "Aby Philip",
+          "Tulja Varun Kondra",
+          "Alexander Streltsov"
+        ],
+        "locator": "First page, Section One, the core challenge paragraph. Second page, Section Two, Definitions One and Two, and Section Three, the final paragraph.",
+        "path": "README.md",
+        "prior_credit": "The four authors pose the two-copy optimality question and assert the two-copy impossibility. The argument in the final paragraph of Section Three invokes full rank for a mixture of two pure states. That mixture has rank at most two. The zero-probability conclusion follows by decomposing the two local copies into symmetric and antisymmetric subspaces.",
+        "revision": "368016ca1189037798825628ffb095124e825865",
+        "sha256": "9b8471b0005fb0da55a66419a85a06f6a4038b6369a28d399eb6144d10807ab3"
+      },
+      "state": "preparing",
+      "target_digest": "7b7603926b1c9d67267e87d886ef1d0f45d3dcfacc223454f63833f6bdc59d50"
+    }
+  }
 }
