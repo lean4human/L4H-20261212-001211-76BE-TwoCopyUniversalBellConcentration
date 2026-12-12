@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice and Bob share two identical copies of a normalized pure two-qubit state $|\\psi\\rangle$. The input ranges over all such states, including product states, and its Schmidt basis is unknown. The parties choose one fixed protocol using local operations and classical communication (LOCC). Let $\\mathcal E_{\\mathrm{s}}$ and $\\mathcal E_{\\mathrm{f}}$ be its completely positive, trace-nonincreasing success and failure maps, whose sum is trace preserving. On success the output is the fixed Bell state $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$.",
+      "id": "normalized-inputs",
+      "lean_fragment": "  let Qubit := Fin 2\n  let LocalInput := Qubit × Qubit\n  let Amplitudes := Qubit → Qubit → ℂ\n  let LocalOperator := Qubit → LocalInput → ℂ\n  let squaredNorm : Amplitudes → ℝ :=\n    fun amplitudes =>\n      (Finset.univ : Finset LocalInput).sum\n        (fun index => ‖amplitudes index.1 index.2‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Group the two copies by party. For a normalized amplitude matrix $C$, the input vector has coefficients $C_{a_1 b_1}C_{a_2 b_2}$ in the local bases of the two copies.",
+      "id": "two-identical-copies",
+      "lean_fragment": "  let output : LocalOperator → LocalOperator → Amplitudes → Amplitudes :=\n    fun alice bob amplitudes i j =>\n      (Finset.univ : Finset LocalInput).sum (fun a =>\n        (Finset.univ : Finset LocalInput).sum (fun b =>\n          alice i a * bob j b * amplitudes a.1 b.1 * amplitudes a.2 b.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ and $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$. Universality requires the following equality for every normalized $|\\psi\\rangle$.\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$",
+      "id": "fixed-bell-output",
+      "lean_fragment": "  ∀ alice bob : LocalOperator,\n    (∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      ∃ scalar : ℂ, ∀ i j : Qubit,\n        output alice bob amplitudes i j = (if i = j then scalar else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target expresses the zero-probability claim using product Kraus operators $A\\otimes B$. In finite dimensions, an LOCC success map has a product Kraus decomposition after local discarded systems are resolved into Kraus indices. The rank-one Bell output forces each product Kraus vector to lie in the Bell line for every input. The total success probability is the sum of the squared norms of these vectors.",
+      "id": "locc-success-branches",
+      "lean_fragment": "  let output : LocalOperator → LocalOperator → Amplitudes → Amplitudes :=\n    fun alice bob amplitudes i j =>\n      (Finset.univ : Finset LocalInput).sum (fun a =>\n        (Finset.univ : Finset LocalInput).sum (fun b =>\n          alice i a * bob j b * amplitudes a.1 b.1 * amplitudes a.2 b.2))\n  ∀ alice bob : LocalOperator,\n    (∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      ∃ scalar : ℂ, ∀ i j : Qubit,\n        output alice bob amplitudes i j = (if i = j then scalar else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conversely, any pair of local operators in the Lean target can be scaled by positive constants to contractions. The parties can complete them to local instruments and announce success when both designated outcomes occur. Scaling preserves Bell-line membership and whether the success probability vanishes.",
+      "id": "product-branch-realization",
+      "lean_fragment": "  ∀ alice bob : LocalOperator,\n    (∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      ∃ scalar : ℂ, ∀ i j : Qubit,\n        output alice bob amplitudes i j = (if i = j then scalar else 0)) →\n    ∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      squaredNorm (output alice bob amplitudes) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the maximal success probability at each input under this universality constraint? Show that every such protocol has $p_{\\mathcal E}(\\psi)=0$ for every input, so the always-fail protocol attains the pointwise optimum simultaneously.",
+      "id": "pointwise-zero-optimum",
+      "lean_fragment": "    ∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      squaredNorm (output alice bob amplitudes) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-690b7e22e9152d59d7300953090bac359c76457e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the exact pointwise optimum of zero. It expresses the universal zero bound on each product Kraus branch. The always-fail protocol attains that bound for every input at once.",
+      "credit": "Alexandre C. Orthey, Jr., Aby Philip, Tulja Varun Kondra, and Alexander Streltsov posed the two-copy question in the introduction and asserted the zero bound at the end of Section Three. The cited full-rank argument uses a mixture of two pure two-copy inputs, which has rank at most two on the sixteen-dimensional input space.",
+      "motivation": "With an unknown Schmidt basis, Alice and Bob must fix one protocol that works across all normalized pure two-qubit inputs. The two-copy optimum determines whether the success branch can ever produce the same Bell pair with positive probability.",
+      "statement": "Alice and Bob share two identical copies of a normalized pure two-qubit state $|\\psi\\rangle$. The input ranges over all such states, including product states, and its Schmidt basis is unknown. The parties choose one fixed protocol using local operations and classical communication (LOCC). Let $\\mathcal E_{\\mathrm{s}}$ and $\\mathcal E_{\\mathrm{f}}$ be its completely positive, trace-nonincreasing success and failure maps, whose sum is trace preserving. On success the output is the fixed Bell state $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$.\n\nWrite $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ and $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$. Universality requires the following equality for every normalized $|\\psi\\rangle$.\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$\n\nWhat is the maximal success probability at each input under this universality constraint? Show that every such protocol has $p_{\\mathcal E}(\\psi)=0$ for every input, so the always-fail protocol attains the pointwise optimum simultaneously.",
+      "title": "Optimal universal Bell concentration from two copies in an unknown Schmidt basis"
+    },
+    "zh": {
+      "contribution": "目标要求确定逐点最优成功率为零。Lean 将普遍零上界表述为每个乘积 Kraus 分支的输出范数平方恒为零。始终报告失败的同一个协议在所有输入上同时达到此界。",
+      "credit": "Alexandre C. Orthey, Jr.、Aby Philip、Tulja Varun Kondra 和 Alexander Streltsov 在引言中提出两拷贝问题，在第三节末断言成功率为零。论证援引满秩障碍，但所用两个两拷贝纯态的混合态在十六维输入空间中的秩至多为二。",
+      "motivation": "施密特基完全未知时，双方须预先固定同一个协议，并对所有归一化的双量子比特纯态满足通用性。两拷贝情形的最优值决定是否存在能以正概率输出同一个贝尔态的通用协议。",
+      "statement": "爱丽丝与鲍勃共享同一归一化双量子比特纯态 $|\\psi\\rangle$ 的两份拷贝。输入遍历所有这类纯态，包括乘积态，双方事先不知道其施密特基。双方预先选定同一个局域操作与经典通信（LOCC）协议。记其成功和失败分支为完全正且迹不增的映射 $\\mathcal E_{\\mathrm{s}}$ 和 $\\mathcal E_{\\mathrm{f}}$，两者之和保持迹。成功时输出固定贝尔态 $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$。\n\n记 $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ 和 $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$。通用性要求下式对每个归一化的 $|\\psi\\rangle$ 成立。\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$\n\n在此通用性约束下，每个输入的最大成功概率是多少？证明每个这样的协议对每个输入都满足 $p_{\\mathcal E}(\\psi)=0$，因而始终报告失败的同一个协议同时达到所有输入上的逐点最优值。",
+      "title": "未知施密特基时两拷贝通用贝尔态浓缩的最优成功率"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001211-76BE-TwoCopyUniversalBellConcentration",
+  "review_scope": {
+    "boundary_cases": "Product states, maximally entangled states, and states with zero coefficients are included. Zero Kraus operators are permitted and the Bell-line scalar is permitted to vanish.",
+    "correspondence": {
+      "conclusion": "Every allowed success branch has zero squared output norm on every normalized input. Summing these norms gives zero success probability. An LOCC instrument that always reports failure gives the matching achievable value.",
+      "correspondence": "Positivity forces every product Kraus vector of a universal success map into the fixed Bell line. Conversely, any product pair can be scaled by positive factors to contractions and completed locally, preserving the Bell line and vanishing of the output.",
+      "definitions": "Definitions One and Two on page two fix a trace-nonincreasing LOCC success branch and compare its output trace pointwise across all universal protocols. The positive output satisfies the trace equality exactly when supported on the fixed Bell line.",
+      "hypotheses": "The same pair of local linear operators is fixed before the universal input quantifier. Each input is any normalized complex two-qubit pure state, and its two amplitudes are drawn from the same coefficient matrix.",
+      "reviewer": "site-review-Jedc-gMEUDTVLxcoGBR3qvPqiKZxX8Ic46B68oH0LiQ",
+      "scope": "The proposition covers arbitrary pure two-qubit inputs and a fixed Bell target. Section Three's known-basis theorem, Section Five's variable fixed-basis outputs, and the four-copy questions concern distinct tasks.",
+      "source_statement": "The first page asks for the optimal success probability at two and four copies. This target takes the independently specified two-copy case, with the stated zero candidate from the final paragraph of Section Three."
+    },
+    "dependencies": "The formal target uses finite complex sums and squared norms from Mathlib. The reading uses the finite-dimensional product Kraus representation of LOCC, positivity of a sum of rank-one outputs, and completion of local contractions to instruments.",
+    "domains": "Each qubit is a two-element index set, each local input is a pair of qubits, and each local output is one qubit. Complex amplitudes describe the input, with real squared norm equal to one.",
+    "nonvacuity": "A normalized computational product state and a normalized Bell state both satisfy the input condition. The completely zero success branch and a local trace-preserving failure branch form a universal instrument.",
+    "preparer": "site-publication-690b7e22e9152d59d7300953090bac359c76457e",
+    "reviewer": "site-review-Jedc-gMEUDTVLxcoGBR3qvPqiKZxX8Ic46B68oH0LiQ",
+    "source_sha256": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1",
+    "target_digest": "7b7603926b1c9d67267e87d886ef1d0f45d3dcfacc223454f63833f6bdc59d50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandre C. Orthey, Jr.",
+      "Aby Philip",
+      "Tulja Varun Kondra",
+      "Alexander Streltsov"
+    ],
+    "locator": "First page, Section One, the core challenge paragraph. Second page, Section Two, Definitions One and Two, and Section Three, the final paragraph.",
+    "path": "README.md",
+    "prior_credit": "Alexandre C. Orthey, Jr., Aby Philip, Tulja Varun Kondra, and Alexander Streltsov pose the two-copy optimality question in the introduction and assert the zero-success conclusion at the end of Section Three. The specified mixture of two pure two-copy inputs has rank at most two on the sixteen-dimensional joint input space. The full-rank argument therefore leaves this claim without a complete proof in the cited version.",
+    "revision": "690b7e22e9152d59d7300953090bac359c76457e",
+    "sha256": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1"
+  },
+  "source_digest": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1",
+  "sources": {
+    "README.md": {
+      "sha256": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Qubit := Fin 2\n  let LocalInput := Qubit × Qubit\n  let Amplitudes := Qubit → Qubit → ℂ\n  let LocalOperator := Qubit → LocalInput → ℂ\n  let squaredNorm : Amplitudes → ℝ :=\n    fun amplitudes =>\n      (Finset.univ : Finset LocalInput).sum\n        (fun index => ‖amplitudes index.1 index.2‖ ^ 2)\n  let output : LocalOperator → LocalOperator → Amplitudes → Amplitudes :=\n    fun alice bob amplitudes i j =>\n      (Finset.univ : Finset LocalInput).sum (fun a =>\n        (Finset.univ : Finset LocalInput).sum (fun b =>\n          alice i a * bob j b * amplitudes a.1 b.1 * amplitudes a.2 b.2))\n  ∀ alice bob : LocalOperator,\n    (∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      ∃ scalar : ℂ, ∀ i j : Qubit,\n        output alice bob amplitudes i j = (if i = j then scalar else 0)) →\n    ∀ amplitudes : Amplitudes, squaredNorm amplitudes = 1 →\n      squaredNorm (output alice bob amplitudes) = 0\n",
+    "state": "preparing",
+    "target_digest": "7b7603926b1c9d67267e87d886ef1d0f45d3dcfacc223454f63833f6bdc59d50"
+  },
+  "target_id": "proposition"
+}
