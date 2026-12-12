@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes product states, maximally entangled states, and inputs with vanishing coefficients.",
+      "clause": "normalized-inputs",
+      "conclusion": "The Lean amplitude domain and its repeated normalization test implement the full pure input family.",
+      "definitions": "Fin two indexes each qubit. A coefficient matrix has four complex entries and its squared norm sums their squared moduli.",
+      "dependencies": "Section Two supplies the pure-state setting, and the coordinates of equation one give the computational basis expansion.",
+      "hypotheses": "The state is pure and normalized. No Schmidt basis or Schmidt coefficients are imposed on the coefficient matrix.",
+      "nonvacuity": "The state with only its zero-zero coefficient equal to one has squared norm one.",
+      "quantifiers": "One fixed protocol is chosen before any input, and each normalized pure two-qubit input is in the domain.",
+      "scope_and_credit": "The first-page authors ask for arbitrary inputs. The fixed-basis hypothesis of Theorem One is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients eliminate their terms without changing the domain or dropping any input.",
+      "clause": "two-identical-copies",
+      "conclusion": "The product of the entries in the two copy positions is multiplied by one coefficient of each local operator.",
+      "definitions": "Alice's local index records her two qubits and Bob's local index records his two qubits.",
+      "dependencies": "The tensor-product coefficient rule and the permutation that groups local copies give the displayed finite sum.",
+      "hypotheses": "The identical normalized coefficient matrix is used for both copies and the tensor factors are regrouped by party.",
+      "nonvacuity": "For a computational product input, one term survives in the two finite input-index sums.",
+      "quantifiers": "Every local output coefficient sums over the two input indices for each party, for the same state in both copies.",
+      "scope_and_credit": "The first-page question and Section Two's tensor power supply the identical-copy requirement at two copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero output satisfies Bell-line membership with scalar zero. The basis and relative plus phase of the Bell target stay fixed.",
+      "clause": "fixed-bell-output",
+      "conclusion": "The Bell expectation equals the trace exactly for a positive output supported on the Bell line. The Lean coefficient form captures vector membership in that line.",
+      "definitions": "Equal diagonal entries and zero off-diagonal entries define the line through the fixed computational Bell vector.",
+      "dependencies": "Positivity identifies Bell support from the fidelity equality. The Bell vector's normalization factor is absorbed into the complex branch scalar.",
+      "hypotheses": "The universal branch comes from a completely positive success map whose normalized successful output has unit fidelity with the fixed Bell state.",
+      "nonvacuity": "The Bell vector has the required diagonal coefficient form, and the zero success branch meets it for every input.",
+      "quantifiers": "For every normalized input there is a complex scalar. The scalar can vary with the input, and the two operators stay fixed.",
+      "scope_and_credit": "Section Two gives the defining condition. The authors specify the Bell plus state in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight and zero-output branches contribute zero and obey the same Bell support condition.",
+      "clause": "locc-success-branches",
+      "conclusion": "Projection onto the perpendicular complement of the Bell line makes a sum of nonnegative squared norms vanish, forcing each output into the line.",
+      "definitions": "A Kraus output on a pure input contributes its rank-one outer product to the success density operator.",
+      "dependencies": "The finite-dimensional LOCC product Kraus representation and positivity give the implication from maps to Lean branches.",
+      "hypotheses": "Refine local discarded outcomes into product Kraus indices and apply universality to the sum of their positive outputs.",
+      "nonvacuity": "A zero success map has a product decomposition with a zero operator, so the branch condition admits a universal instrument.",
+      "quantifiers": "For one fixed universal LOCC instrument, each successful product Kraus operator is fixed before the quantifier over normalized inputs.",
+      "scope_and_credit": "The original paper asks about LOCC success probabilities. The product-branch reduction is an equivalence used to encode that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map is already a contraction and allows a trace-preserving failure instrument.",
+      "clause": "product-branch-realization",
+      "conclusion": "Complete each designated outcome to a local instrument. Reporting success when both outcomes occur realizes a universal LOCC success map with the same zero versus positive behavior.",
+      "definitions": "A local contraction has adjoint times itself bounded above by the identity on the local two-copy input space.",
+      "dependencies": "Completion uses local failure Kraus operators whose adjoint products sum to the identity minus the designated adjoint product.",
+      "hypotheses": "Both local operators are finite dimensional and can be multiplied by strictly positive scalars to become contractions.",
+      "nonvacuity": "If a universal product branch has a nonzero output on some input, its scaled realization still has positive success probability there.",
+      "quantifiers": "Take any fixed pair of local operators satisfying the Bell-line condition on every normalized input.",
+      "scope_and_credit": "This converse justifies quantification over independent Alice and Bob operators in the frozen expression of the authors' LOCC question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is both feasible and the least nonnegative probability. Computational product and maximally entangled inputs obey the same conclusion.",
+      "clause": "pointwise-zero-optimum",
+      "conclusion": "The Lean conclusion gives zero for each squared branch norm. The trace is then zero and the always-fail protocol realizes the value.",
+      "definitions": "The success probability is the positive output trace, which is the sum of the squared norms of all successful Kraus vectors.",
+      "dependencies": "Trace linearity supplies the success probability and the explicit zero-success instrument supplies attainment.",
+      "hypotheses": "The branch bound follows under the previously stated universality condition over the full normalized input family.",
+      "nonvacuity": "The always-fail instrument can discard its local inputs and prepare fixed local outputs while reporting failure.",
+      "quantifiers": "Every universal success map and every normalized pure input are covered, and the same always-fail map attains the optimum at all inputs.",
+      "scope_and_credit": "Definition Two is pointwise. Section Three asserts the two-copy value via a full-rank argument whose stated mixture has rank at most two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69400f69e1b76606a0fdaa0c8972a2b52f70a254467fc60a7ebed17a29298efd",
+  "repository": "lean4human/L4H-20261212-001211-76BE-TwoCopyUniversalBellConcentration",
+  "reviewer_operation": "site-review-Jedc-gMEUDTVLxcoGBR3qvPqiKZxX8Ic46B68oH0LiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction asks two independently specified copy counts. The selected case is two copies of any normalized pure two-qubit state, with a fixed Bell target and a single LOCC instrument fixed before the input. The audit covers the identical-copy coefficients, the Bell-line condition and the output trace, both directions of the product Kraus correspondence, and the exact pointwise value of zero. The always-fail instrument establishes simultaneous attainment. The paper states the value in Section Three and the recorded rank calculation identifies the missing premise in its cited proof.",
+  "source_digest": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1",
+  "target_id": "proposition"
+}
