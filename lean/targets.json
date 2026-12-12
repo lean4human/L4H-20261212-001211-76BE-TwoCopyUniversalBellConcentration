@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Alice and Bob share two identical copies of a normalized pure two-qubit state $|\\psi\\rangle$. The input ranges over all such states, including product states, and its Schmidt basis is unknown. The parties choose one fixed protocol using local operations and classical communication (LOCC). Let $\\mathcal E_{\\mathrm{s}}$ and $\\mathcal E_{\\mathrm{f}}$ be its completely positive, trace-nonincreasing success and failure maps, whose sum is trace preserving. On success the output is the fixed Bell state $|\\Phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}$.\n\nWrite $\\rho_\\psi=|\\psi\\rangle\\langle\\psi|$ and $\\Phi^+=|\\Phi^+\\rangle\\langle\\Phi^+|$. Universality requires the following equality for every normalized $|\\psi\\rangle$.\n\n$$\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})=p_{\\mathcal E}(\\psi)\\Phi^+,\\qquad p_{\\mathcal E}(\\psi)=\\operatorname{Tr}\\bigl(\\mathcal E_{\\mathrm{s}}(\\rho_\\psi^{\\otimes 2})\\bigr).$$\n\nWhat is the maximal success probability at each input under this universality constraint? Show that every such protocol has $p_{\\mathcal E}(\\psi)=0$ for every input, so the always-fail protocol attains the pointwise optimum simultaneously.",
@@ -33,9 +33,9 @@
         ],
         "locator": "First page, Section One, the core challenge paragraph. Second page, Section Two, Definitions One and Two, and Section Three, the final paragraph.",
         "path": "README.md",
-        "prior_credit": "The four authors pose the two-copy optimality question and assert the two-copy impossibility. The argument in the final paragraph of Section Three invokes full rank for a mixture of two pure states. That mixture has rank at most two. The zero-probability conclusion follows by decomposing the two local copies into symmetric and antisymmetric subspaces.",
-        "revision": "368016ca1189037798825628ffb095124e825865",
-        "sha256": "9b8471b0005fb0da55a66419a85a06f6a4038b6369a28d399eb6144d10807ab3"
+        "prior_credit": "Alexandre C. Orthey, Jr., Aby Philip, Tulja Varun Kondra, and Alexander Streltsov pose the two-copy optimality question in the introduction and assert the zero-success conclusion at the end of Section Three. The specified mixture of two pure two-copy inputs has rank at most two on the sixteen-dimensional joint input space. The full-rank argument therefore leaves this claim without a complete proof in the cited version.",
+        "revision": "690b7e22e9152d59d7300953090bac359c76457e",
+        "sha256": "62a9e628644d1193beb29063bfe070d8eb5655c85868a84a2838f89877c025b1"
       },
       "state": "preparing",
       "target_digest": "7b7603926b1c9d67267e87d886ef1d0f45d3dcfacc223454f63833f6bdc59d50"
